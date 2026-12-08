@@ -33,7 +33,7 @@ The router address is passed to the constructor, so the same contract can be dep
 
 ### Design notes
 
-- **Minimal interface.** `src/IV2Router02.sol` declares only the function the contract calls instead of importing the full Uniswap V2 periphery package. `swapExactTokensForTokens` is declared in `IUniswapV2Router01`, which Router02 inherits. The interface only has to match the deployed contract's signature.
+- **Minimal interface.** `src/interfaces/IV2Router02.sol` declares only the function the contract calls instead of importing the full Uniswap V2 periphery package. `swapExactTokensForTokens` is declared in `IUniswapV2Router01`, which Router02 inherits. The interface only has to match the deployed contract's signature.
 - **`SafeERC20`.** Transfers go through OpenZeppelin's `SafeERC20`, which handles tokens that do not return a boolean (USDT being the classic example).
 - **Output goes straight to the user.** The router sends the swapped tokens to `msg.sender`, so `SwapApp` never holds the output tokens.
 
@@ -99,10 +99,14 @@ Forge prints nothing about the fork by default. A test only proves it when it to
 
 ```
 src/
-├── SwapApp.sol         # Swap contract
-└── IV2Router02.sol     # Minimal Uniswap V2 Router02 interface
+├── interfaces/
+│   ├── IFactory.sol       # Minimal Uniswap V2 Factory interface
+│   └── IV2Router02.sol    # Minimal Uniswap V2 Router02 interface
+├── LiquidityApp.sol       # Add and remove liquidity contract
+└── SwapApp.sol            # Swap contract
 test/
-└── SwapApp.t.sol      # Fork tests
+├── LiquidityApp.t.sol     # Liquidity fork tests
+└── SwapApp.t.sol          # Swap fork tests
 ```
 
 ## Disclaimer
