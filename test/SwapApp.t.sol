@@ -6,7 +6,7 @@ import {Test} from "forge-std/Test.sol";
 import {SwapApp} from "../src/SwapApp.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
-contract SwappAppTest is Test {
+contract SwapAppTest is Test {
     SwapApp swapApp;
     address uniswapV2SwappRouterAddress = 0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24;
     address user = 0x269c0ed438D27e86c3993e7288Bdb09018Aae2a8; // Address with balance in Arbitrum Mainnet

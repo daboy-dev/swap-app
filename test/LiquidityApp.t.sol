@@ -7,7 +7,7 @@ import {SwapApp} from "../src/SwapApp.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {LiquidityApp} from "../src/LiquidityApp.sol";
 
-contract SwappAppTest is Test {
+contract LiquidityAppTest is Test {
     SwapApp swapApp;
     LiquidityApp liquidityApp;
     address uniswapV2SwappRouterAddress = 0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24;

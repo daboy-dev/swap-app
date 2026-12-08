@@ -102,7 +102,7 @@ src/
 ├── SwapApp.sol         # Swap contract
 └── IV2Router02.sol     # Minimal Uniswap V2 Router02 interface
 test/
-└── SwappApp.t.sol      # Fork tests
+└── SwapApp.t.sol      # Fork tests
 ```
 
 ## Disclaimer
