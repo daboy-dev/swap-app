@@ -9,7 +9,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 contract SwappAppTest is Test {
     SwapApp swapApp;
     address uniswapV2SwappRouterAddress = 0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24;
-    address user = 0x050158426e9Ac6bc73E24D0b786c03516FA2D2f2; // Address with balance in Arbitrum Mainnet
+    address user = 0x269c0ed438D27e86c3993e7288Bdb09018Aae2a8; // Address with balance in Arbitrum Mainnet
     address USDT = 0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9; // USDT address in Arbitrum Mainnet
     address DAI = 0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1; // DAI address in Arbitrum Mainnet
 
@@ -37,7 +37,7 @@ contract SwappAppTest is Test {
 
         vm.expectEmit(false, false, false, false);
         emit SwapApp.SwapTokens(USDT, DAI, amountIn, 0);
-        swapApp.swapTokens(amountIn, amountOutMin, path, msg.sender, deadline);
+        swapApp.swapTokens(amountIn, amountOutMin, path, user, deadline);
 
         assertEq(IERC20(USDT).balanceOf(user), usdtBefore - amountIn);
         assertGe(IERC20(DAI).balanceOf(user), daiBefore + amountOutMin);
@@ -58,7 +58,7 @@ contract SwappAppTest is Test {
         IERC20(USDT).approve(address(swapApp), amountIn);
 
         vm.expectRevert("UniswapV2Router: EXPIRED");
-        swapApp.swapTokens(amountIn, amountOutMin, path, msg.sender, deadline);
+        swapApp.swapTokens(amountIn, amountOutMin, path, user, deadline);
 
         vm.stopPrank();
     }
