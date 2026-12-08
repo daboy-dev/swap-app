@@ -24,7 +24,14 @@ contract LiquidityApp {
         swapApp = new SwapApp(V2Router02Address);
     }
 
-    function addLiquidity(uint256 amountIn, uint256 amountMinOut, address[] memory path_, uint256 amountAMin, uint256 amountBMin, uint256 deadline) external {
+    function addLiquidity(
+        uint256 amountIn,
+        uint256 amountMinOut,
+        address[] memory path_,
+        uint256 amountAMin,
+        uint256 amountBMin,
+        uint256 deadline
+    ) external {
         IERC20(USDT).safeTransferFrom(msg.sender, address(this), amountIn);
 
         IERC20(USDT).approve(address(swapApp), amountIn / 2);
@@ -32,7 +39,8 @@ contract LiquidityApp {
 
         IERC20(USDT).approve(V2Router02Address, amountIn / 2);
         IERC20(DAI).approve(V2Router02Address, swappedAmount);
-        (,, uint256 lpTokenAmount) = IV2Router02(V2Router02Address).addLiquidity(USDT, DAI, amountIn / 2, swappedAmount, amountAMin, amountBMin, msg.sender, deadline);
+        (,, uint256 lpTokenAmount) = IV2Router02(V2Router02Address)
+            .addLiquidity(USDT, DAI, amountIn / 2, swappedAmount, amountAMin, amountBMin, msg.sender, deadline);
 
         emit AddLiquidity(USDT, DAI, lpTokenAmount);
     }

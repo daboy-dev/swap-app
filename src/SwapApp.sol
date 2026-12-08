@@ -17,7 +17,10 @@ contract SwapApp {
         V2Router02Address = V2Router02Address_;
     }
 
-    function swapTokens(uint256 amountIn, uint256 amountMinOut, address[] memory path, address to, uint256 deadline) external returns (uint256) {
+    function swapTokens(uint256 amountIn, uint256 amountMinOut, address[] memory path, address to, uint256 deadline)
+        external
+        returns (uint256)
+    {
         IERC20(path[0]).safeTransferFrom(msg.sender, address(this), amountIn);
         IERC20(path[0]).approve(V2Router02Address, amountIn);
         uint256[] memory amounts =
